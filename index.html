@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Teleamigo · Comunicaciones en la nube para empresas</title>
+<meta name="description" content="Teleamigo Comunicaciones S.A.S. — voz, mensajería masiva, WhatsApp e IA de atención en una sola plataforma en la nube. Troncales SIP, DID, SMS, PBX virtual y Tele-BOT. Bogotá, Colombia.">
+<meta name="theme-color" content="#0D4B6E">
+<meta property="og:title" content="Teleamigo · Comunicaciones en la nube para empresas">
+<meta property="og:description" content="Voz, mensajería, WhatsApp e IA en un solo lugar. El socio de comunicaciones de empresas maduras.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_CO">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* ===================== TOKENS ===================== */
+:root{
+  --bg:#F4FAF8; --surface:#FFFFFF; --mint:#E1F5EE;
+  --ink:#0D2E40; --ink-2:#5B7186;
+  --blue:#0D4B6E; --blue-deep:#0B3552; --blue-soft:#1C6FA0;
+  --green:#1FA86A; --green-deep:#0F6E56; --green-soft:#34C281;
+  --dark:#0B1A26; --dark-2:#0E2334;
+  --line:#DCEAE6; --line-2:#C7DED7;
+  --grad:linear-gradient(118deg,var(--blue) 0%,#157A7C 55%,var(--green) 100%);
+  --grad-soft:linear-gradient(118deg,#0D4B6E22,#1FA86A22);
+  --shadow-sm:0 1px 2px rgba(13,46,64,.06),0 2px 8px rgba(13,46,64,.05);
+  --shadow:0 10px 30px -12px rgba(13,46,64,.22),0 4px 12px rgba(13,46,64,.06);
+  --shadow-lg:0 30px 70px -25px rgba(11,26,38,.45);
+  --r:14px; --r-lg:22px; --r-pill:999px;
+  --maxw:1200px;
+  --ease:cubic-bezier(.22,.61,.36,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{
+  font-family:'Inter',system-ui,sans-serif;
+  background:var(--bg); color:var(--ink);
+  line-height:1.62; -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+h1,h2,h3,h4{font-family:'Bricolage Grotesque','Inter',sans-serif;font-weight:600;line-height:1.08;letter-spacing:-.015em;color:var(--ink);overflow-wrap:break-word}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.mono{font-family:'JetBrains Mono',monospace;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.wrap{width:100%;max-width:var(--maxw);margin-inline:auto;padding-inline:24px}
+section{position:relative}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:9px;
+  font-family:'JetBrains Mono',monospace;font-size:12.5px;font-weight:600;
+  letter-spacing:.08em;text-transform:uppercase;color:var(--green-deep);
+}
+.eyebrow .dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 0 rgba(31,168,106,.5);animation:breathe 2.4s var(--ease) infinite}
+@keyframes breathe{0%,100%{box-shadow:0 0 0 0 rgba(31,168,106,.5)}50%{box-shadow:0 0 0 7px rgba(31,168,106,0)}}
+.s-head{max-width:680px;margin-bottom:46px}
+.s-head h2{font-size:clamp(1.9rem,3.7vw,2.85rem);margin:16px 0 14px}
+.s-head p{color:var(--ink-2);font-size:1.08rem;max-width:60ch}
+.accent{color:var(--green-deep)}
+
+/* signal underline */
+.sig-underline{position:relative;white-space:nowrap}
+.sig-underline svg{position:absolute;left:0;bottom:-.18em;width:100%;height:.42em;overflow:visible}
+.sig-underline path{fill:none;stroke:url(#sg);stroke-width:4;stroke-linecap:round;
+  stroke-dasharray:240;stroke-dashoffset:240;animation:draw 1.1s var(--ease) .35s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+
+/* ===================== BUTTONS ===================== */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  font-family:'Inter';font-weight:600;font-size:.98rem;line-height:1;
+  padding:15px 26px;border-radius:var(--r-pill);cursor:pointer;border:1.5px solid transparent;
+  transition:transform .25s var(--ease),box-shadow .25s var(--ease),background .25s,color .25s;
+  white-space:nowrap}
+.btn svg{width:18px;height:18px}
+.btn-primary{background:var(--blue);color:#fff;box-shadow:0 8px 22px -8px rgba(13,75,110,.6)}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 16px 32px -10px rgba(13,75,110,.6);background:#0a3f5d}
+.btn-ai{position:relative;background:var(--surface);color:var(--blue);border:1.5px solid transparent;
+  background-image:linear-gradient(var(--surface),var(--surface)),var(--grad);
+  background-origin:border-box;background-clip:padding-box,border-box}
+.btn-ai:hover{transform:translateY(-3px);box-shadow:0 14px 30px -12px rgba(31,168,106,.5)}
+.btn-ai .live{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 0 rgba(31,168,106,.5);animation:breathe 2.4s var(--ease) infinite}
+.btn-ai .mwave{display:inline-flex;align-items:flex-end;gap:2px;height:13px}
+.btn-ai .mwave i{width:2.5px;background:var(--green);border-radius:2px;height:35%;transition:height .2s}
+.btn-ai:hover .mwave i{animation:eq .9s var(--ease) infinite}
+.btn-ai:hover .mwave i:nth-child(2){animation-delay:.15s}
+.btn-ai:hover .mwave i:nth-child(3){animation-delay:.3s}
+.btn-ai:hover .mwave i:nth-child(4){animation-delay:.45s}
+@keyframes eq{0%,100%{height:30%}50%{height:100%}}
+.btn-ghost{background:transparent;color:var(--blue);border-color:var(--line-2)}
+.btn-ghost:hover{border-color:var(--blue);transform:translateY(-2px)}
+.btn-lg{padding:18px 34px;font-size:1.05rem}
+.cta-pair{display:flex;gap:14px;flex-wrap:wrap}
+
+/* ===================== NAV ===================== */
+header.nav{position:fixed;inset:0 0 auto 0;z-index:60;transition:all .3s var(--ease)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;gap:20px;
+  height:74px;transition:height .3s var(--ease)}
+.nav.scrolled{background:rgba(244,250,248,.82);backdrop-filter:blur(16px) saturate(1.4);
+  border-bottom:1px solid var(--line);box-shadow:var(--shadow-sm)}
+.nav.scrolled .nav-inner{height:62px}
+.brand{display:flex;align-items:center;gap:11px;font-family:'Bricolage Grotesque';font-weight:700;font-size:1.32rem;letter-spacing:-.02em}
+.brand .t{color:var(--green-deep)} .brand .a{color:var(--blue)}
+.brand-logo{height:34px;width:auto;display:block}
+.nav.scrolled .brand-logo{height:30px;transition:height .3s var(--ease)}
+.foot-brand .brand-logo{height:38px}
+.brand-mark{display:inline-flex;align-items:flex-end;gap:2.6px;height:26px;padding:7px 8px;border-radius:9px;
+  background:var(--dark);box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
+.brand-mark i{width:3px;border-radius:3px;background:var(--green-soft)}
+.brand-mark i:nth-child(1){height:38%;background:var(--blue-soft)}
+.brand-mark i:nth-child(2){height:70%}
+.brand-mark i:nth-child(3){height:100%;background:var(--green-soft)}
+.brand-mark i:nth-child(4){height:60%;background:var(--blue-soft)}
+.brand-mark i:nth-child(5){height:44%}
+.brand-mark.live i{animation:eqbar 1.4s var(--ease) infinite}
+.brand-mark.live i:nth-child(2){animation-delay:.2s}
+.brand-mark.live i:nth-child(3){animation-delay:.4s}
+.brand-mark.live i:nth-child(4){animation-delay:.6s}
+.brand-mark.live i:nth-child(5){animation-delay:.8s}
+@keyframes eqbar{0%,100%{transform:scaleY(.55)}50%{transform:scaleY(1)}}
+.nav-links{display:flex;align-items:center;gap:30px}
+.nav-links a{font-size:.95rem;color:var(--ink-2);font-weight:500;position:relative;transition:color .2s}
+.nav-links a::after{content:"";position:absolute;left:0;bottom:-6px;width:0;height:2px;background:var(--green);transition:width .25s var(--ease)}
+.nav-links a:hover{color:var(--ink)} .nav-links a:hover::after{width:100%}
+.nav-right{display:flex;align-items:center;gap:14px}
+.chip-live{display:inline-flex;align-items:center;gap:8px;font-family:'JetBrains Mono';font-size:11.5px;font-weight:600;
+  letter-spacing:.06em;color:var(--green-deep);background:var(--mint);padding:7px 13px;border-radius:var(--r-pill)}
+.chip-live .dot{width:7px;height:7px;border-radius:50%;background:var(--green);animation:breathe 2.4s infinite}
+.nav-cta{padding:11px 20px;font-size:.92rem}
+.burger{display:none;flex-direction:column;gap:5px;background:none;border:0;cursor:pointer;padding:8px}
+.burger span{width:24px;height:2px;background:var(--ink);border-radius:2px;transition:.3s}
+
+/* ===================== HERO ===================== */
+.hero{padding-top:120px;padding-bottom:70px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;top:-20%;left:-10%;width:55%;height:80%;
+  background:radial-gradient(closest-side,rgba(31,168,106,.10),transparent);pointer-events:none}
+.hero-grid{display:grid;grid-template-columns:1.04fr .96fr;gap:54px;align-items:center}
+.hero-copy{max-width:560px}
+.hero-copy{animation:heroRise .8s var(--ease) both}
+.hero-visual{animation:heroRise .9s var(--ease) .12s both}
+@keyframes heroRise{from{transform:translateY(24px)}}
+.hero h1{font-size:clamp(2.3rem,4.7vw,3.7rem);margin:20px 0 22px;font-weight:600}
+.hero p.sub{font-size:1.16rem;color:var(--ink-2);margin-bottom:30px;max-width:50ch}
+.hero .proof{display:flex;gap:22px;flex-wrap:wrap;margin-top:30px;padding-top:24px;border-top:1px solid var(--line)}
+.hero .proof div{display:flex;flex-direction:column;gap:2px}
+.hero .proof b{font-family:'JetBrains Mono';font-size:1.18rem;color:var(--blue);font-weight:600}
+.hero .proof span{font-size:.82rem;color:var(--ink-2)}
+
+/* signal panel */
+.signal-panel{position:relative;border-radius:var(--r-lg);overflow:hidden;
+  background:var(--dark);box-shadow:var(--shadow-lg);aspect-ratio:4/4.4;isolation:isolate}
+.signal-panel::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;
+  background:linear-gradient(180deg,rgba(11,26,38,.1) 0%,rgba(11,26,38,.06) 45%,rgba(11,26,38,.78) 100%)}
+.signal-panel .photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:55% 30%;
+  z-index:1;filter:saturate(1.02) contrast(1.02)}
+.signal-panel .tint{position:absolute;inset:0;z-index:2;mix-blend-mode:soft-light;
+  background:var(--grad);opacity:.55}
+.waves{position:absolute;z-index:2;left:14%;top:30%;width:160px;height:160px;pointer-events:none}
+.waves circle{fill:none;stroke:var(--green-soft);stroke-width:1.4;transform-origin:center;opacity:0}
+.hero-wave-canvas{position:absolute;left:0;right:0;bottom:70px;height:84px;width:100%;z-index:4;pointer-events:none}
+.glass-card{position:absolute;z-index:5;left:22px;bottom:22px;right:22px;
+  display:flex;align-items:center;gap:13px;padding:13px 16px;border-radius:14px;
+  background:rgba(12,30,42,.55);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.12);
+  box-shadow:0 12px 30px -10px rgba(0,0,0,.5)}
+.glass-card .av{width:42px;height:42px;border-radius:50%;flex:0 0 auto;
+  background:var(--grad);display:grid;place-items:center;color:#fff;font-weight:700;font-family:'Bricolage Grotesque';position:relative}
+.glass-card .av .s{position:absolute;right:-2px;bottom:-2px;width:13px;height:13px;border-radius:50%;background:var(--green-soft);border:2.5px solid var(--dark)}
+.glass-card .tx{color:#eaf4f1;line-height:1.3}
+.glass-card .tx b{font-size:.95rem;font-weight:600;color:#fff;display:block}
+.glass-card .tx span{font-size:.78rem;color:#9fc7bb;font-family:'JetBrains Mono'}
+.badge-uptime{position:absolute;z-index:5;top:18px;right:18px;display:inline-flex;align-items:center;gap:7px;
+  font-family:'JetBrains Mono';font-size:11px;font-weight:600;color:#d7f3e8;
+  background:rgba(15,110,86,.5);backdrop-filter:blur(8px);padding:7px 12px;border-radius:var(--r-pill);border:1px solid rgba(52,194,129,.35)}
+.badge-uptime .dot{width:6px;height:6px;border-radius:50%;background:var(--green-soft);animation:breathe 2.4s infinite}
+
+/* ===================== MARQUEE / STATS ===================== */
+.trust{padding:30px 0 8px}
+.marquee-label{text-align:center;font-size:.84rem;color:var(--ink-2);margin-bottom:18px;font-family:'JetBrains Mono';letter-spacing:.04em}
+.marquee{overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
+.marquee-track{display:flex;gap:54px;width:max-content;animation:scrollx 32s linear infinite}
+.marquee:hover .marquee-track{animation-play-state:paused}
+@keyframes scrollx{to{transform:translateX(-50%)}}
+.logo-item{font-family:'Bricolage Grotesque';font-weight:600;font-size:1.16rem;color:#52677A;
+  white-space:nowrap;letter-spacing:-.01em;transition:color .3s;display:flex;align-items:center;gap:9px}
+.logo-item::before{content:"";width:9px;height:9px;border-radius:2px;background:#9fb4ac;transition:background .3s}
+.marquee-track:hover .logo-item{color:#3d5163}
+.logo-item:hover{color:var(--blue)} .logo-item:hover::before{background:var(--green)}
+
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;padding:46px 0 8px}
+.stat{padding:26px 22px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);
+  position:relative;overflow:hidden;transition:transform .3s var(--ease),box-shadow .3s}
+.stat:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.stat .num{font-family:'JetBrains Mono';font-weight:600;font-size:2.15rem;color:var(--blue);line-height:1;letter-spacing:-.03em}
+.stat .num .u{color:var(--green)}
+.stat .lbl{margin-top:10px;font-size:.92rem;color:var(--ink-2)}
+.stat::before{content:"";position:absolute;left:0;top:0;height:3px;width:0;background:var(--grad);transition:width .6s var(--ease)}
+.stat.seen::before{width:100%}
+
+/* ===================== ABOUT ===================== */
+.about{padding:96px 0}
+.about-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:60px;align-items:center}
+.about h2{font-size:clamp(1.95rem,3.6vw,2.7rem);margin:16px 0 20px}
+.about p.lead{font-size:1.1rem;color:var(--ink-2);margin-bottom:26px}
+.about ul{list-style:none;display:grid;gap:14px}
+.about li{display:flex;gap:13px;align-items:flex-start;font-size:1rem;color:var(--ink)}
+.about li svg{flex:0 0 auto;width:22px;height:22px;margin-top:1px;color:var(--green)}
+.about-visual{position:relative}
+.about-visual .ph{border-radius:var(--r-lg);overflow:hidden;box-shadow:var(--shadow);aspect-ratio:5/5.4}
+.about-visual .ph img{width:100%;height:100%;object-fit:cover}
+.about-visual .float{position:absolute;left:-24px;bottom:34px;background:var(--surface);border:1px solid var(--line);
+  border-radius:16px;padding:16px 20px;box-shadow:var(--shadow);display:flex;align-items:center;gap:14px}
+.about-visual .float .ring{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;
+  background:var(--mint);color:var(--green-deep)}
+.about-visual .float .ring svg{width:24px;height:24px}
+.about-visual .float b{font-family:'JetBrains Mono';font-size:1.25rem;color:var(--blue);display:block;line-height:1}
+.about-visual .float span{font-size:.8rem;color:var(--ink-2)}
+
+/* ===================== SERVICES ===================== */
+.services{padding:96px 0;background:linear-gradient(180deg,var(--surface),var(--bg))}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:34px}
+.filter{font-family:'Inter';font-weight:500;font-size:.9rem;padding:9px 18px;border-radius:var(--r-pill);
+  border:1px solid var(--line-2);background:var(--surface);color:var(--ink-2);cursor:pointer;transition:all .2s var(--ease)}
+.filter:hover{border-color:var(--blue);color:var(--blue)}
+.filter.active{background:var(--blue);color:#fff;border-color:var(--blue)}
+.svc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:18px}
+.svc{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);
+  padding:28px 26px;overflow:hidden;transition:transform .3s var(--ease),box-shadow .3s,border-color .3s;
+  display:flex;flex-direction:column;min-height:230px}
+.svc:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:var(--line-2)}
+.svc .ic{position:relative;width:48px;height:48px;border-radius:12px;display:grid;place-items:center;
+  background:var(--mint);color:var(--green-deep);margin-bottom:18px;z-index:2;transition:.3s}
+.svc .ic svg{width:24px;height:24px}
+.svc:hover .ic{background:var(--blue);color:#fff}
+.svc .ripple{position:absolute;left:38px;top:34px;width:60px;height:60px;border-radius:50%;z-index:1;
+  border:1.5px solid var(--green);opacity:0;transform:scale(.4)}
+.svc:hover .ripple{animation:rip 1.1s var(--ease) infinite}
+@keyframes rip{0%{opacity:.5;transform:scale(.4)}100%{opacity:0;transform:scale(2.1)}}
+.svc h3{font-size:1.18rem;margin-bottom:7px}
+.svc .tl{font-size:.93rem;color:var(--ink-2);flex:1}
+.svc .meta{display:flex;align-items:center;justify-content:space-between;margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
+.svc .tag{font-family:'JetBrains Mono';font-size:11px;font-weight:600;color:var(--ink-2);text-transform:uppercase;letter-spacing:.05em}
+.svc .arrow{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--bg);color:var(--blue);transition:.3s}
+.svc:hover .arrow{background:var(--green);color:#fff;transform:translateX(3px)}
+.svc.featured{background:var(--dark);border-color:transparent;color:#fff;cursor:pointer}
+@media (min-width:680px){.svc.featured{grid-column:span 2}}
+.svc.featured:focus-visible{outline:3px solid var(--green-soft);outline-offset:3px}
+.svc.featured::before{content:"";position:absolute;inset:0;background:var(--grad);opacity:.16}
+.svc.featured h3,.svc.featured .tl{color:#fff}
+.svc.featured .tl{color:#bfe0d3}
+.svc.featured .ic{background:var(--grad);color:#fff}
+.svc.featured .meta{border-color:rgba(255,255,255,.14)}
+.svc.featured .tag{color:var(--green-soft)}
+.svc.featured .arrow{background:rgba(255,255,255,.12);color:#fff}
+.svc.featured:hover .arrow{background:var(--green)}
+.svc.hidden{display:none}
+
+/* ===================== EQUIPMENT ===================== */
+.equip{padding:0 0 96px}
+.equip-band{display:grid;grid-template-columns:.9fr 1.1fr;gap:0;border-radius:var(--r-lg);overflow:hidden;
+  background:var(--dark);box-shadow:var(--shadow-lg)}
+.equip-photo{position:relative;min-height:340px}
+.equip-photo img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.equip-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,var(--dark) 92%),radial-gradient(circle at 40% 50%,rgba(31,168,106,.22),transparent 60%)}
+.equip-text{padding:54px 50px;color:#fff;align-self:center}
+.equip-text .eyebrow{color:var(--green-soft)}
+.equip-text h2{color:#fff;font-size:clamp(1.7rem,3vw,2.3rem);margin:14px 0 16px}
+.equip-text p{color:#bcd6cd;margin-bottom:24px;max-width:46ch}
+.equip-text .brands{display:flex;gap:22px;flex-wrap:wrap;color:#7fa99c;font-family:'JetBrains Mono';font-size:.85rem}
+
+/* ===================== WHY US ===================== */
+.why{padding:96px 0}
+.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.reason{padding:30px 28px;border-radius:var(--r);border:1px solid var(--line);background:var(--surface);
+  position:relative;transition:transform .3s var(--ease),box-shadow .3s}
+.reason:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.reason .stat-pill{display:inline-block;font-family:'JetBrains Mono';font-weight:600;font-size:.82rem;
+  color:var(--blue);background:var(--mint);padding:5px 12px;border-radius:var(--r-pill);margin-bottom:16px}
+.reason h3{font-size:1.16rem;margin-bottom:9px}
+.reason p{font-size:.95rem;color:var(--ink-2)}
+.reason .node{position:absolute;top:24px;right:24px;width:9px;height:9px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px rgba(31,168,106,.14)}
+
+/* ===================== TESTIMONIALS ===================== */
+.testi{padding:96px 0;background:var(--dark);color:#fff;position:relative;overflow:hidden}
+.testi .bgwave{position:absolute;inset:0;opacity:.13;z-index:0}
+.testi .wrap{position:relative;z-index:1}
+.testi .s-head h2{color:#fff}
+.testi .s-head .eyebrow{color:var(--green-soft)}
+.testi-stage{position:relative;min-height:230px;max-width:860px}
+.tcard{position:absolute;inset:0;opacity:0;transform:translateY(14px);transition:opacity .6s var(--ease),transform .6s var(--ease);pointer-events:none}
+.tcard.active{opacity:1;transform:none;pointer-events:auto;position:relative}
+.tcard .quote{font-family:'Bricolage Grotesque';font-weight:500;font-size:clamp(1.3rem,2.5vw,1.85rem);
+  line-height:1.4;letter-spacing:-.01em;color:#eef6f3;margin-bottom:28px}
+.tcard .quote::before{content:"\201C";color:var(--green-soft);font-size:1.2em;margin-right:.05em}
+.tcard .who{display:flex;align-items:center;gap:14px}
+.tcard .who .av{width:50px;height:50px;border-radius:50%;background:var(--grad);display:grid;place-items:center;
+  font-family:'Bricolage Grotesque';font-weight:700;color:#fff;font-size:1.1rem}
+.tcard .who b{display:block;color:#fff;font-weight:600}
+.tcard .who span{font-size:.88rem;color:#9fc7bb}
+.tcard .who .live-tag{margin-left:6px;display:inline-flex;align-items:center;gap:6px;font-family:'JetBrains Mono';font-size:10.5px;color:var(--green-soft)}
+.tcard .who .live-tag .dot{width:6px;height:6px;border-radius:50%;background:var(--green-soft);animation:breathe 2.4s infinite}
+.testi-nav{display:flex;gap:10px;margin-top:36px}
+.testi-nav button{width:11px;height:11px;border-radius:50%;border:0;background:rgba(255,255,255,.22);cursor:pointer;transition:.3s;padding:0}
+.testi-nav button.active{background:var(--green-soft);width:30px;border-radius:6px}
+
+/* ===================== FINAL CTA ===================== */
+.final{padding:0 0 90px}
+.final-band{position:relative;border-radius:var(--r-lg);overflow:hidden;padding:70px 50px;text-align:center;
+  background:var(--dark);box-shadow:var(--shadow-lg)}
+.final-band::before{content:"";position:absolute;inset:0;background:var(--grad);opacity:.92}
+.final-wave{position:absolute;left:0;right:0;bottom:0;height:120px;width:100%;z-index:1;opacity:.5}
+.final-band>*{position:relative;z-index:2}
+.final-band h2{color:#fff;font-size:clamp(2rem,4vw,3rem);margin-bottom:14px}
+.final-band p{color:rgba(255,255,255,.9);font-size:1.12rem;max-width:54ch;margin:0 auto 30px}
+.final-band .cta-pair{justify-content:center}
+.final-band .btn-primary{background:#fff;color:var(--blue)}
+.final-band .btn-primary:hover{background:#eaf4f1}
+.final-band .btn-ai{background:transparent;background-image:none;border:1.5px solid rgba(255,255,255,.55);color:#fff}
+.final-band .btn-ai:hover{background:rgba(255,255,255,.12)}
+.final-contact{margin-top:34px;display:flex;gap:26px;justify-content:center;flex-wrap:wrap;
+  font-family:'JetBrains Mono';font-size:.9rem;color:rgba(255,255,255,.92)}
+.final-contact a{display:inline-flex;align-items:center;gap:8px}
+.final-contact a:hover{color:#fff;text-decoration:underline}
+
+/* ===================== FOOTER ===================== */
+footer{background:var(--bg);padding:64px 0 30px;border-top:1px solid var(--line)}
+.foot-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.2fr;gap:40px;margin-bottom:46px}
+.foot-brand .brand{margin-bottom:16px}
+.foot-brand p{color:var(--ink-2);font-size:.95rem;max-width:34ch;margin-bottom:18px}
+.foot-soc{display:flex;gap:10px}
+.foot-soc a{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;background:var(--surface);border:1px solid var(--line);color:var(--blue);transition:.25s}
+.foot-soc a:hover{background:var(--blue);color:#fff;transform:translateY(-3px)}
+.foot-col h4{font-size:.82rem;text-transform:uppercase;letter-spacing:.07em;color:var(--ink-2);margin-bottom:16px;font-family:'JetBrains Mono';font-weight:600}
+.foot-col ul{list-style:none;display:grid;gap:11px}
+.foot-col a{color:var(--ink);font-size:.95rem;transition:color .2s}
+.foot-col a:hover{color:var(--green-deep)}
+.foot-col .ct{display:flex;gap:9px;align-items:flex-start;color:var(--ink-2);font-size:.92rem}
+.foot-col .ct svg{width:17px;height:17px;flex:0 0 auto;margin-top:3px;color:var(--green)}
+.foot-bottom{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;padding-top:24px;border-top:1px solid var(--line);
+  color:var(--ink-2);font-size:.85rem}
+
+/* ===================== FLOATING ===================== */
+.floaters{position:fixed;right:20px;bottom:20px;z-index:55;display:flex;flex-direction:column;gap:12px}
+.fab{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;cursor:pointer;border:0;
+  box-shadow:0 12px 28px -8px rgba(0,0,0,.4);transition:transform .25s var(--ease)}
+.fab:hover{transform:scale(1.08) translateY(-2px)}
+.fab svg{width:27px;height:27px}
+.fab.wa{background:#25D366;color:#fff}
+.fab.ai{background:var(--grad);color:#fff;position:relative}
+.fab.ai .live{position:absolute;top:2px;right:2px;width:13px;height:13px;border-radius:50%;background:var(--green-soft);border:2.5px solid var(--bg)}
+.fab .tip{position:absolute;right:68px;white-space:nowrap;background:var(--ink);color:#fff;font-size:.8rem;
+  padding:7px 12px;border-radius:8px;opacity:0;pointer-events:none;transition:.25s;transform:translateX(6px)}
+.fab:hover .tip{opacity:1;transform:none}
+
+/* ===================== TELE-BOT PANEL ===================== */
+.bot-overlay{position:fixed;inset:0;z-index:80;background:rgba(11,26,38,.45);backdrop-filter:blur(3px);
+  opacity:0;visibility:hidden;transition:.3s}
+.bot-overlay.open{opacity:1;visibility:visible}
+.bot{position:fixed;top:0;right:0;z-index:81;height:100%;width:400px;max-width:92vw;background:var(--surface);
+  box-shadow:-20px 0 60px -20px rgba(11,26,38,.5);transform:translateX(100%);transition:transform .4s var(--ease);
+  display:flex;flex-direction:column}
+.bot.open{transform:none}
+.bot-head{padding:20px;background:var(--dark);color:#fff;display:flex;align-items:center;gap:13px;position:relative;overflow:hidden}
+.bot-head::before{content:"";position:absolute;inset:0;background:var(--grad);opacity:.22}
+.bot-head>*{position:relative;z-index:1}
+.bot-head .av{width:44px;height:44px;border-radius:12px;background:var(--grad);display:grid;place-items:center;flex:0 0 auto}
+.bot-head .av .mwave{display:inline-flex;align-items:flex-end;gap:2.4px;height:18px}
+.bot-head .av .mwave i{width:3px;background:#fff;border-radius:2px;animation:eqbar 1.3s var(--ease) infinite}
+.bot-head .av .mwave i:nth-child(2){animation-delay:.18s}
+.bot-head .av .mwave i:nth-child(3){animation-delay:.36s}
+.bot-head .av .mwave i:nth-child(4){animation-delay:.54s}
+.bot-head .ti .bot-title{font-size:1.04rem;font-weight:600;color:#fff;margin:0;display:flex;align-items:center;gap:8px;font-family:'Bricolage Grotesque',sans-serif}
+.bot-head .ti .bot-title .d{width:8px;height:8px;border-radius:50%;background:var(--green-soft);animation:breathe 2.4s infinite}
+.bot-head .ti span{font-size:.8rem;color:#9fc7bb;font-family:'JetBrains Mono'}
+.bot-head .x{margin-left:auto;background:rgba(255,255,255,.12);border:0;color:#fff;width:34px;height:34px;border-radius:9px;cursor:pointer;font-size:1.2rem;line-height:1}
+.bot-head .x:hover{background:rgba(255,255,255,.22)}
+.bot-body{flex:1;overflow-y:auto;padding:20px;display:flex;flex-direction:column;gap:12px;background:var(--bg)}
+.msg{max-width:82%;padding:12px 15px;border-radius:15px;font-size:.93rem;line-height:1.5;opacity:1;animation:pop .35s var(--ease)}
+@keyframes pop{from{transform:translateY(8px) scale(.98)}}
+.msg.bot{background:var(--surface);border:1px solid var(--line);border-bottom-left-radius:5px;color:var(--ink);align-self:flex-start}
+.msg.user{background:var(--blue);color:#fff;border-bottom-right-radius:5px;align-self:flex-end}
+.typing{display:flex;gap:4px;padding:14px 16px;background:var(--surface);border:1px solid var(--line);border-radius:15px;border-bottom-left-radius:5px;align-self:flex-start;width:fit-content}
+.typing span{width:7px;height:7px;border-radius:50%;background:var(--ink-2);animation:tdot 1.2s infinite}
+.typing span:nth-child(2){animation-delay:.2s} .typing span:nth-child(3){animation-delay:.4s}
+@keyframes tdot{0%,60%,100%{opacity:.3;transform:translateY(0)}30%{opacity:1;transform:translateY(-4px)}}
+.bot-quick{display:flex;gap:8px;flex-wrap:wrap;padding:0 20px 12px;background:var(--bg)}
+.qr{font-size:.83rem;font-weight:500;padding:8px 14px;border-radius:var(--r-pill);border:1px solid var(--line-2);
+  background:var(--surface);color:var(--blue);cursor:pointer;transition:.2s}
+.qr:hover{background:var(--blue);color:#fff;border-color:var(--blue)}
+.bot-foot{padding:14px 16px;border-top:1px solid var(--line);display:flex;gap:10px;background:var(--surface)}
+.bot-foot input{flex:1;border:1px solid var(--line-2);border-radius:var(--r-pill);padding:11px 16px;font-family:'Inter';font-size:.92rem;outline:none}
+.bot-foot input:focus{border-color:var(--green)}
+.bot-foot button{width:42px;height:42px;border-radius:50%;border:0;background:var(--blue);color:#fff;cursor:pointer;display:grid;place-items:center}
+.bot-foot button:hover{background:var(--green)}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.reveal.seen{opacity:1;transform:none}
+.reveal.d1{transition-delay:.08s}.reveal.d2{transition-delay:.16s}.reveal.d3{transition-delay:.24s}
+@media (prefers-reduced-motion:reduce){
+  .reveal{opacity:1;transform:none;transition:none}
+  *{animation-duration:.001s!important;animation-iteration-count:1!important}
+}
+
+/* ===================== RESPONSIVE ===================== */
+@media (max-width:1000px){
+  .hero-grid,.about-grid{grid-template-columns:1fr;gap:40px}
+  .signal-panel{aspect-ratio:16/12;max-width:520px;margin-inline:auto}
+  .about-visual{max-width:520px;margin-inline:auto;width:100%}
+  .equip-band{grid-template-columns:1fr}
+  .equip-photo{min-height:240px}
+  .why-grid{grid-template-columns:repeat(2,1fr)}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:760px){
+  .nav-links,.chip-live,.nav-cta{display:none}
+  .burger{display:flex}
+  .nav-links.mobile-open{display:flex;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;
+    background:rgba(244,250,248,.97);backdrop-filter:blur(16px);padding:14px 24px;border-bottom:1px solid var(--line);align-items:flex-start}
+  .nav-links.mobile-open a{padding:11px 0;width:100%;border-bottom:1px solid var(--line)}
+  .hero{padding-top:104px}
+  .hero .proof{gap:16px}
+  .why-grid,.stats{grid-template-columns:1fr 1fr}
+  .foot-grid{grid-template-columns:1fr}
+  .final-band{padding:50px 26px}
+  .equip-text{padding:38px 28px}
+  .cta-pair{flex-direction:column;align-items:stretch}
+  .cta-pair .btn{width:100%;white-space:normal;line-height:1.15}
+  .mobile-cta .btn{white-space:normal;line-height:1.1}
+}
+@media (max-width:460px){
+  .stats{grid-template-columns:1fr 1fr}
+  .why-grid{grid-template-columns:1fr}
+  .hero h1{font-size:2.05rem}
+}
+
+/* sticky mobile CTA */
+.mobile-cta{display:none}
+@media (max-width:760px){
+  .mobile-cta{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:54;gap:10px;padding:11px 14px calc(11px + env(safe-area-inset-bottom));
+    background:rgba(244,250,248,.92);backdrop-filter:blur(14px);border-top:1px solid var(--line)}
+  .mobile-cta .btn{flex:1;padding:13px;font-size:.88rem}
+  .floaters{bottom:82px}
+  .fab .tip{display:none}
+  body{padding-bottom:calc(70px + env(safe-area-inset-bottom))}
+}
+</style>
+</head>
+<body>
+
+<!-- SVG gradient defs (shared) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="sg" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#0D4B6E"/><stop offset="1" stop-color="#1FA86A"/>
+    </linearGradient>
+  </defs>
+</svg>
+
+<!-- ===================== NAV ===================== -->
+<header class="nav" id="nav">
+  <div class="wrap nav-inner">
+    <a href="#top" class="brand" aria-label="Teleamigo, inicio">
+      <img class="brand-logo" src="assets/logo-footer-original.png" alt="Teleamigo">
+    </a>
+    <nav class="nav-links" id="navlinks">
+      <a href="#servicios">Servicios</a>
+      <a href="#nosotros">Quiénes somos</a>
+      <a href="#porque">Por qué nosotros</a>
+      <a href="#clientes">Clientes</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+    <div class="nav-right">
+      <span class="chip-live"><span class="dot"></span>RED EN LÍNEA</span>
+      <a href="#contacto" class="btn btn-primary nav-cta">Contáctate</a>
+      <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="navlinks"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ===================== HERO ===================== -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <span class="eyebrow"><span class="dot"></span>Soluciones de comunicación en la nube</span>
+      <h1>Hablar con tus clientes nunca fue tan simple, confiable y
+        <span class="sig-underline">rentable<svg viewBox="0 0 120 12" preserveAspectRatio="none"><path d="M2 8 Q 30 1 60 6 T 118 4"/></svg></span>
+      </h1>
+      <p class="sub">Evolucionamos del call center a la nube. Hoy somos el socio de comunicaciones de empresas maduras: voz, mensajería masiva, WhatsApp y atención con IA, todo en una sola plataforma con cobertura internacional y bajo costo.</p>
+      <div class="cta-pair">
+        <a href="#contacto" class="btn btn-primary">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.18 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          Contáctate con nosotros
+        </a>
+        <button class="btn btn-ai" data-bot-open aria-haspopup="dialog" aria-controls="bot" aria-expanded="false">
+          <span class="live"></span>
+          <span class="mwave"><i></i><i></i><i></i><i></i></span>
+          Habla con nuestra IA
+        </button>
+      </div>
+      <div class="proof">
+        <div><b>+190</b><span>países con cobertura</span></div>
+        <div><b>+10</b><span>años en el mercado</span></div>
+        <div><b>99.9%</b><span>uptime de red</span></div>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="signal-panel" id="signalPanel">
+        <img class="photo" src="assets/hero-advisor.jpg" alt="Asesora de Teleamigo en línea, lista para atender" loading="eager">
+        <div class="tint"></div>
+        <svg class="waves" viewBox="0 0 160 160" id="waves" aria-hidden="true">
+          <circle cx="80" cy="80" r="34" style="animation:rrip 3.2s var(--ease) infinite"/>
+          <circle cx="80" cy="80" r="34" style="animation:rrip 3.2s var(--ease) 1.05s infinite"/>
+          <circle cx="80" cy="80" r="34" style="animation:rrip 3.2s var(--ease) 2.1s infinite"/>
+        </svg>
+        <span class="badge-uptime"><span class="dot"></span>Red operativa · 99.9%</span>
+        <canvas class="hero-wave-canvas" id="heroWave" aria-hidden="true"></canvas>
+        <div class="glass-card">
+          <div class="av">L<span class="s"></span></div>
+          <div class="tx"><b>Laura te está atendiendo</b><span>en línea · responde una persona real</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>@keyframes rrip{0%{r:34px;opacity:.6}100%{r:74px;opacity:0}}</style>
+
+<!-- ===================== TRUST ===================== -->
+<section class="trust">
+  <div class="wrap">
+    <p class="marquee-label reveal">// empresas consolidadas ya confían en Teleamigo</p>
+    <div class="marquee reveal">
+      <div class="marquee-track" id="mtrack">
+        <span class="logo-item">Soluciones Andinas</span>
+        <span class="logo-item">Grupo Comercial Pacífico</span>
+        <span class="logo-item">Distribuidora El Roble</span>
+        <span class="logo-item">Andes Retail</span>
+        <span class="logo-item">Caribe Salud</span>
+        <span class="logo-item">Bogotá Logística</span>
+        <span class="logo-item">Norte Seguros</span>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat reveal"><div class="num" data-target="10" data-suffix="+ <span class='u'>años</span>" data-pre="">0</div><div class="lbl">Conectando empresas en Colombia y el exterior</div></div>
+      <div class="stat reveal d1"><div class="num" data-target="190" data-pre="+">0</div><div class="lbl">Países con cobertura de mensajería y voz</div></div>
+      <div class="stat reveal d2"><div class="num" data-target="99.9" data-suffix="<span class='u'>%</span>">0</div><div class="lbl">Disponibilidad de red garantizada</div></div>
+      <div class="stat reveal d3"><div class="num" data-target="24" data-suffix="/7" data-pre="">0</div><div class="lbl">Atención con IA y soporte humano</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== ABOUT ===================== -->
+<section class="about" id="nosotros">
+  <div class="wrap about-grid">
+    <div class="about-copy reveal">
+      <span class="eyebrow"><span class="dot"></span>Quiénes somos</span>
+      <h2>De call center a tu socio de <span class="accent">comunicaciones en la nube</span></h2>
+      <p class="lead">Hace más de 10 años empezamos conectando call centers. Hoy somos el aliado de comunicaciones de empresas maduras que necesitan hablar con sus clientes sin fricción, sin caídas y sin pagar de más. Reunimos en una sola plataforma todo lo que tu compañía necesita para comunicarse —con la cercanía de un amigo y la solidez de un proveedor corporativo.</p>
+      <ul>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Comunicación omnicanal: voz, SMS, email, WhatsApp e IA en un solo lugar</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Tecnología en la nube: escalas sin instalar equipos ni complicar tu operación</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Cobertura internacional con tarifas de bajo costo</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Acompañamiento humano y soporte que responde como un amigo</li>
+      </ul>
+    </div>
+    <div class="about-visual reveal d2">
+      <div class="ph"><img src="assets/team-advisors.jpg" alt="Equipo de asesoras de Teleamigo colaborando"></div>
+      <div class="float">
+        <div class="ring"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+        <div><b>1 plataforma</b><span>para todas tus comunicaciones</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SERVICES ===================== -->
+<section class="services" id="servicios">
+  <div class="wrap">
+    <div class="s-head reveal">
+      <span class="eyebrow"><span class="dot"></span>Nuestros servicios</span>
+      <h2>Una plataforma, todas tus comunicaciones</h2>
+      <p>Desde llamadas internacionales hasta atención automatizada con IA: arma la solución que tu empresa necesita y escala cuando quieras.</p>
+    </div>
+    <div class="filters reveal" id="filters" role="group" aria-label="Filtrar servicios por categoría">
+      <button class="filter active" data-f="all" aria-pressed="true">Todos</button>
+      <button class="filter" data-f="voz" aria-pressed="false">Voz</button>
+      <button class="filter" data-f="mensajeria" aria-pressed="false">Mensajería</button>
+      <button class="filter" data-f="plataforma" aria-pressed="false">Plataforma</button>
+      <button class="filter" data-f="ia" aria-pressed="false">IA</button>
+    </div>
+    <div class="svc-grid" id="svcGrid">
+      <article class="svc" data-cat="voz">
+        <span class="ripple"></span>
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.18 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
+        <h3>Troncales SIP</h3><p class="tl">Llamadas nacionales e internacionales a una fracción del costo.</p>
+        <div class="meta"><span class="tag">Tarifas/min</span><span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+      </article>
+      <article class="svc" data-cat="voz">
+        <span class="ripple"></span>
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h16M4 15h16M10 3 8 21M16 3l-2 18"/></svg></div>
+        <h3>Números Virtuales DID</h3><p class="tl">Presencia local en cualquier ciudad o país, sin oficina física.</p>
+        <div class="meta"><span class="tag">+ países</span><span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+      </article>
+      <article class="svc" data-cat="mensajeria">
+        <span class="ripple"></span>
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+        <h3>Mensajes de Texto Masivo</h3><p class="tl">Llega al bolsillo de tus clientes en segundos, en +190 países.</p>
+        <div class="meta"><span class="tag">+190 países</span><span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+      </article>
+      <article class="svc featured" data-cat="ia" data-bot-open role="button" tabindex="0" aria-haspopup="dialog" aria-controls="bot" aria-expanded="false" aria-label="Abrir Tele-BOT, la IA de atención">
+        <span class="ripple"></span>
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="12" rx="3"/><path d="M12 8V5M9 2h6"/><circle cx="9" cy="14" r="1.3" fill="currentColor" stroke="none"/><circle cx="15" cy="14" r="1.3" fill="currentColor" stroke="none"/></svg></div>
+        <h3>Tele-BOT · IA de atención</h3><p class="tl">Atención automática 24/7 que responde como tu mejor agente. Pruébala ahora mismo.</p>
+        <div class="meta"><span class="tag">24/7 · IA</span><span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+      </article>
+      <article class="svc" data-cat="voz">
+        <span class="ripple"></span>
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 18-5v12L3 14v-3zM11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg></div>
+        <h3>Mensajes de Voz Masivo</h3><p class="tl">Tu mensaje hablado a miles de personas con un solo clic.</p>
+        <div class="meta"><span class="tag">Call Blasting</span><span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+      </article>
+      <article class="svc" data-cat="mensajeria">
+        <span class="ripple"></span>
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></div>
+        <h3>Email Marketing</h3><p class="tl">Campañas de correo que convierten contactos en clientes.</p>
+        <div class="meta"><span class="tag">Métricas live</span><span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+      </article>
+      <article class="svc" data-cat="plataforma">
+        <span class="ripple"></span>
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><path d="M6 6h.01M6 18h.01"/></svg></div>
+        <h3>PBX Virtual</h3><p class="tl">Tu central telefónica completa en la nube, sin hardware.</p>
+        <div class="meta"><span class="tag">IVR · Colas</span><span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+      </article>
+      <article class="svc" data-cat="mensajeria">
+        <span class="ripple"></span>
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14v-2a9 9 0 0 1 18 0v2"/><path d="M21 16a2 2 0 0 1-2 2h-1v-6h1a2 2 0 0 1 2 2zM3 16a2 2 0 0 0 2 2h1v-6H5a2 2 0 0 0-2 2zM12 20h3"/></svg></div>
+        <h3>Multiagente WhatsApp</h3><p class="tl">Todo tu equipo atendiendo WhatsApp desde un solo número.</p>
+        <div class="meta"><span class="tag">Multiagente</span><span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== EQUIPMENT ===================== -->
+<section class="equip">
+  <div class="wrap">
+    <div class="equip-band reveal">
+      <div class="equip-photo"><img src="assets/headset.jpg" alt="Diademas profesionales para contact center"></div>
+      <div class="equip-text">
+        <span class="eyebrow"><span class="dot"></span>Equipamiento</span>
+        <h2>Diademas y equipos para tu contact center</h2>
+        <p>Complementa tu operación con auriculares y diademas profesionales de marcas líderes. Audio nítido, comodidad para jornadas largas y la calidad que tu equipo necesita para atender mejor.</p>
+        <a href="#contacto" class="btn btn-ai" style="background:transparent;background-image:none;border:1.5px solid rgba(255,255,255,.5);color:#fff">Consultar catálogo</a>
+        <div class="brands" style="margin-top:22px">Jabra · Plantronics · Diademas USB · Manos libres</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== WHY US ===================== -->
+<section class="why" id="porque">
+  <div class="wrap">
+    <div class="s-head reveal">
+      <span class="eyebrow"><span class="dot"></span>Por qué nos escogen</span>
+      <h2>Razones para confiar tus comunicaciones a Teleamigo</h2>
+      <p>No somos un proveedor más. Somos el aliado que conoce tu operación y responde cuando lo necesitas.</p>
+    </div>
+    <div class="why-grid" id="whyGrid">
+      <div class="reason reveal"><span class="node"></span><span class="stat-pill">+10 años</span><h3>Más de una década de experiencia</h3><p>10 años perfeccionando comunicaciones empresariales. Sabemos lo que tu operación necesita antes de que lo pidas.</p></div>
+      <div class="reason reveal d1"><span class="node"></span><span class="stat-pill">8+ canales</span><h3>Todo en una sola plataforma</h3><p>Voz, SMS, voz masiva, email, PBX, WhatsApp e IA integrados. Un solo proveedor, una sola factura, cero dolores de cabeza.</p></div>
+      <div class="reason reveal d2"><span class="node"></span><span class="stat-pill">+190 países</span><h3>Cobertura sin fronteras</h3><p>Llega a tus clientes en Colombia y en más de 190 países con mensajería y voz a tarifas que cuidan tu presupuesto.</p></div>
+      <div class="reason reveal"><span class="node"></span><span class="stat-pill">Tarifas SIP</span><h3>Bajo costo, alta calidad</h3><p>Minutos vía Troncales SIP a precios competitivos sin sacrificar la nitidez ni la estabilidad de cada llamada.</p></div>
+      <div class="reason reveal d1"><span class="node"></span><span class="stat-pill">Soporte real</span><h3>Atención que responde como un amigo</h3><p>Soporte cercano y técnico cuando lo necesitas. No eres un ticket más: eres parte de Teleamigo.</p></div>
+      <div class="reason reveal d2"><span class="node"></span><span class="stat-pill">24/7</span><h3>IA propia de atención</h3><p>Nuestro Tele-BOT atiende, responde y resuelve 24/7, para que tu equipo se enfoque en lo que de verdad importa.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== TESTIMONIALS ===================== -->
+<section class="testi" id="clientes">
+  <canvas class="bgwave" id="bgWave" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="s-head reveal">
+      <span class="eyebrow"><span class="dot"></span>Lo que dicen nuestros clientes</span>
+      <h2>Empresas que ya conectan mejor</h2>
+    </div>
+    <div class="testi-stage reveal" id="testiStage" aria-live="polite" aria-roledescription="carrusel de testimonios">
+      <figure class="tcard active">
+        <blockquote class="quote">Migramos toda nuestra operación de voz a Teleamigo y bajamos costos sin perder calidad. El soporte responde de verdad, eso no tiene precio.</blockquote>
+        <figcaption class="who"><div class="av" aria-hidden="true">A</div><div><b>Andrea Gómez<span class="live-tag"><span class="dot"></span>cliente activo</span></b><span>Gerente de Operaciones · Soluciones Andinas S.A.S.</span></div></figcaption>
+      </figure>
+      <figure class="tcard">
+        <blockquote class="quote">El Tele-BOT atiende el primer contacto de nuestros clientes a cualquier hora. Nuestro equipo ahora se enfoca en los casos que realmente lo requieren.</blockquote>
+        <figcaption class="who"><div class="av" aria-hidden="true">C</div><div><b>Carlos Riaño<span class="live-tag"><span class="dot"></span>cliente activo</span></b><span>Director de Servicio al Cliente · Grupo Comercial Pacífico</span></div></figcaption>
+      </figure>
+      <figure class="tcard">
+        <blockquote class="quote">Con la mensajería masiva llegamos a miles de clientes en minutos. Lanzamos campañas que antes nos tomaban días.</blockquote>
+        <figcaption class="who"><div class="av" aria-hidden="true">D</div><div><b>Daniela Méndez<span class="live-tag"><span class="dot"></span>cliente activo</span></b><span>Coordinadora de Mercadeo · Distribuidora El Roble</span></div></figcaption>
+      </figure>
+    </div>
+    <div class="testi-nav" id="testiNav">
+      <button class="active" aria-label="Ver testimonio 1"></button>
+      <button aria-label="Ver testimonio 2"></button>
+      <button aria-label="Ver testimonio 3"></button>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FINAL CTA ===================== -->
+<section class="final" id="contacto">
+  <div class="wrap">
+    <div class="final-band reveal">
+      <canvas class="final-wave" id="finalWave" aria-hidden="true"></canvas>
+      <span class="eyebrow" style="color:#d7f3e8"><span class="dot"></span>Hablemos</span>
+      <h2>Hablemos de cómo conectar mejor a tu empresa</h2>
+      <p>Cuéntanos qué necesitas y diseñamos la solución de comunicaciones ideal para tu operación. O resuelve tus dudas ahora mismo con nuestra IA de atención.</p>
+      <div class="cta-pair">
+        <a href="https://api.whatsapp.com/send?phone=576013819762&text=Hola%20Teleamigo%2C%20quiero%20conocer%20sus%20servicios" target="_blank" rel="noopener" class="btn btn-primary btn-lg">Contáctate con nosotros</a>
+        <button class="btn btn-ai btn-lg" data-bot-open aria-haspopup="dialog" aria-controls="bot" aria-expanded="false"><span class="live"></span>Habla con nuestra IA de atención</button>
+      </div>
+      <div class="final-contact">
+        <a href="tel:+576013819762"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.18 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>(57) 601 381 9762</a>
+        <a href="mailto:comercial@teleamigo.com.co"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>comercial@teleamigo.com.co</a>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;vertical-align:-2px;margin-right:6px"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Bogotá, Colombia</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ===================== FOOTER ===================== -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a href="#top" class="brand"><img class="brand-logo" src="assets/logo-footer-original.png" alt="Teleamigo"></a>
+        <p>Soluciones de comunicación en la nube para empresas maduras. Voz, mensajería, WhatsApp e IA en un solo lugar.</p>
+        <div class="foot-soc">
+          <a href="https://www.facebook.com/teleamigosolucionesvozip" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.78-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12z"/></svg></a>
+          <a href="https://instagram.com/teleamigo" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+          <a href="https://api.whatsapp.com/send?phone=576013819762" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.2-1.7-.8-2-.9-.3-.1-.5-.2-.7.2-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6.1-1.6-.8-2.7-1.5-3.7-3.3-.3-.5.3-.5.8-1.5.1-.2 0-.4 0-.5 0-.2-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.3 5.2 4.6 1.9.8 2.7.9 3.6.8.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.4zM12 2a10 10 0 0 0-8.6 15l-1.3 4.8 4.9-1.3A10 10 0 1 0 12 2z"/></svg></a>
+        </div>
+      </div>
+      <div class="foot-col">
+        <h4>Servicios</h4>
+        <ul>
+          <li><a href="#servicios">Troncales SIP</a></li>
+          <li><a href="#servicios">Números Virtuales DID</a></li>
+          <li><a href="#servicios">SMS Masivo</a></li>
+          <li><a href="#servicios">PBX Virtual</a></li>
+          <li><a href="#servicios">Tele-BOT (IA)</a></li>
+          <li><a href="#servicios">Multiagente WhatsApp</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Empresa</h4>
+        <ul>
+          <li><a href="#nosotros">Quiénes somos</a></li>
+          <li><a href="#porque">Por qué nosotros</a></li>
+          <li><a href="#clientes">Clientes</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Contacto</h4>
+        <ul>
+          <li class="ct"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.18 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>(57) 601 381 9762<br>Cel (57) 350 313 1323</span></li>
+          <li class="ct"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg><span>comercial@teleamigo.com.co</span></li>
+          <li class="ct"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span>Bogotá, Colombia</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span id="yr"></span> Teleamigo Comunicaciones S.A.S. — Todos los derechos reservados.</span>
+      <span>Comunicaciones en la nube · VoIP · Contact Center</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ===================== FLOATING + STICKY ===================== -->
+<div class="floaters">
+  <a class="fab wa" href="https://api.whatsapp.com/send?phone=576013819762&text=Hola%20Teleamigo%2C%20quiero%20m%C3%A1s%20informaci%C3%B3n" target="_blank" rel="noopener" aria-label="WhatsApp">
+    <span class="tip">Escríbenos por WhatsApp</span>
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.2-1.7-.8-2-.9-.3-.1-.5-.2-.7.2-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6.1-1.6-.8-2.7-1.5-3.7-3.3-.3-.5.3-.5.8-1.5.1-.2 0-.4 0-.5 0-.2-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.3 5.2 4.6 1.9.8 2.7.9 3.6.8.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.4zM12 2a10 10 0 0 0-8.6 15l-1.3 4.8 4.9-1.3A10 10 0 1 0 12 2z"/></svg>
+  </a>
+  <button class="fab ai" data-bot-open aria-label="Hablar con la IA" aria-haspopup="dialog" aria-controls="bot" aria-expanded="false">
+    <span class="live"></span>
+    <span class="tip">Habla con nuestra IA</span>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="12" rx="3"/><path d="M12 8V5M9 2h6"/><circle cx="9" cy="14" r="1.2" fill="currentColor"/><circle cx="15" cy="14" r="1.2" fill="currentColor"/></svg>
+  </button>
+</div>
+
+<div class="mobile-cta">
+  <a href="#contacto" class="btn btn-primary">Contáctate</a>
+  <button class="btn btn-ai" data-bot-open aria-haspopup="dialog" aria-controls="bot" aria-expanded="false"><span class="live"></span>Habla con la IA</button>
+</div>
+
+<!-- ===================== TELE-BOT PANEL ===================== -->
+<div class="bot-overlay" id="botOverlay"></div>
+<aside class="bot" id="bot" role="dialog" aria-modal="true" aria-labelledby="botTitle" aria-hidden="true">
+  <div class="bot-head">
+    <div class="av" aria-hidden="true"><span class="mwave"><i></i><i></i><i></i><i></i></span></div>
+    <div class="ti"><h2 class="bot-title" id="botTitle">Tele-BOT<span class="d"></span></h2><span>IA de atención · en línea 24/7</span></div>
+    <button class="x" id="botClose" aria-label="Cerrar asistente">✕</button>
+  </div>
+  <div class="bot-body" id="botBody">
+    <div class="msg bot">¡Hola! 👋 Soy Tele-BOT, la IA de atención de Teleamigo. Estoy aquí 24/7 para ayudarte a conectar mejor tu empresa. ¿En qué te puedo ayudar hoy?</div>
+  </div>
+  <div class="bot-quick" id="botQuick">
+    <button class="qr">Quiero cotizar Troncales SIP</button>
+    <button class="qr">Necesito un PBX Virtual</button>
+    <button class="qr">SMS masivo</button>
+    <button class="qr">Hablar con un asesor</button>
+  </div>
+  <form class="bot-foot" id="botForm">
+    <input type="text" id="botInput" placeholder="Escribe tu mensaje..." autocomplete="off" aria-label="Escribe tu mensaje para Tele-BOT">
+    <button type="submit" aria-label="Enviar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></svg></button>
+  </form>
+</aside>
+
+<script>
+(function(){
+  'use strict';
+  var RM = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.getElementById('yr').textContent = '2026';
+
+  /* ---------- NAV ---------- */
+  var nav = document.getElementById('nav');
+  var onScroll = function(){ nav.classList.toggle('scrolled', window.scrollY > 24); };
+  onScroll(); window.addEventListener('scroll', onScroll, {passive:true});
+  var burger = document.getElementById('burger'), navlinks = document.getElementById('navlinks');
+  burger.addEventListener('click', function(){
+    var open = navlinks.classList.toggle('mobile-open');
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  navlinks.addEventListener('click', function(e){ if(e.target.tagName==='A'){ navlinks.classList.remove('mobile-open'); burger.setAttribute('aria-expanded','false'); } });
+  window.addEventListener('resize', function(){ if(window.innerWidth>760 && navlinks.classList.contains('mobile-open')){ navlinks.classList.remove('mobile-open'); burger.setAttribute('aria-expanded','false'); } });
+
+  /* ---------- SERVICE FILTERS (static cards) ---------- */
+  var grid = document.getElementById('svcGrid');
+  var filters = document.getElementById('filters');
+  filters.addEventListener('click', function(e){
+    var b = e.target.closest('.filter'); if(!b) return;
+    filters.querySelectorAll('.filter').forEach(function(f){f.classList.remove('active');f.setAttribute('aria-pressed','false');});
+    b.classList.add('active'); b.setAttribute('aria-pressed','true');
+    var f = b.dataset.f;
+    grid.querySelectorAll('.svc').forEach(function(c){
+      c.classList.toggle('hidden', !(f==='all' || c.dataset.cat===f));
+    });
+  });
+
+  /* ---------- TESTIMONIALS CAROUSEL (static cards) ---------- */
+  var stage = document.getElementById('testiStage'), tnav = document.getElementById('testiNav');
+  var tcards = stage.querySelectorAll('.tcard'), tdots = tnav.querySelectorAll('button'), ti=0, ttimer;
+  function showT(n){
+    tcards[ti].classList.remove('active'); tdots[ti].classList.remove('active');
+    ti = (n+tcards.length)%tcards.length;
+    tcards[ti].classList.add('active'); tdots[ti].classList.add('active');
+  }
+  tdots.forEach(function(d,i){d.addEventListener('click',function(){showT(i);restartT();});});
+  function restartT(){ if(RM) return; clearInterval(ttimer); ttimer=setInterval(function(){showT(ti+1);},5500); }
+  restartT();
+  stage.addEventListener('mouseenter',function(){clearInterval(ttimer);});
+  stage.addEventListener('mouseleave',restartT);
+
+  /* ---------- REVEAL + COUNTERS ---------- */
+  var revealEls = document.querySelectorAll('.reveal,.stat');
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){ en.target.classList.add('seen'); io.unobserve(en.target);
+          if(en.target.classList.contains('stat')) animateStat(en.target); }
+      });
+    },{threshold:.18});
+    revealEls.forEach(function(el){io.observe(el);});
+  } else {
+    revealEls.forEach(function(el){ el.classList.add('seen'); if(el.classList.contains('stat')) animateStat(el); });
+  }
+
+  function animateStat(stat){
+    var el = stat.querySelector('.num'); if(!el) return;
+    var target = parseFloat(el.dataset.target), pre = el.dataset.pre||'', suf = el.dataset.suffix||'';
+    var dec = (target%1!==0)?1:0, dur=1400, t0=null;
+    if(RM){ el.innerHTML = pre+target.toFixed(dec)+suf; return; }
+    function step(ts){ if(!t0)t0=ts; var p=Math.min((ts-t0)/dur,1); var e=1-Math.pow(1-p,3);
+      el.innerHTML = pre+(target*e).toFixed(dec)+suf; if(p<1) requestAnimationFrame(step); }
+    requestAnimationFrame(step);
+  }
+
+  /* ---------- WAVEFORM ENGINE (sum of sines, paused off-viewport) ---------- */
+  function Waveform(canvas, opts){
+    opts = opts||{};
+    var ctx = canvas.getContext('2d'), bars = opts.bars||52, dpr=Math.min(window.devicePixelRatio||1,2);
+    var amp=0.32, ampTarget=0.32, running=false, raf=null, visible=true, t=0;
+    function resize(){ var r=canvas.getBoundingClientRect(); canvas.width=r.width*dpr; canvas.height=r.height*dpr; ctx.setTransform(dpr,0,0,dpr,0,0); }
+    function grad(){ var g=ctx.createLinearGradient(0,0,canvas.width/dpr,0); g.addColorStop(0,'#0D4B6E'); g.addColorStop(.5,'#157A7C'); g.addColorStop(1,'#34C281'); return g; }
+    function draw(){
+      var W=canvas.width/dpr, H=canvas.height/dpr; ctx.clearRect(0,0,W,H);
+      amp += (ampTarget-amp)*0.06;
+      var gap=W/bars, bw=Math.max(2,gap*0.42), g=grad();
+      ctx.fillStyle=g; ctx.shadowColor='rgba(52,194,129,.5)'; ctx.shadowBlur=opts.glow!==false?10:0;
+      for(var i=0;i<bars;i++){
+        var x=i*gap+gap/2;
+        var v=Math.sin(i*0.5+t)*0.5 + Math.sin(i*0.18-t*1.3)*0.32 + Math.sin(i*0.9+t*0.7)*0.18;
+        var env=Math.sin((i/bars)*Math.PI); // taper edges
+        var h=Math.abs(v)*amp*H*env + 3;
+        ctx.beginPath();
+        if(ctx.roundRect) ctx.roundRect(x-bw/2,(H-h)/2,bw,h,bw/2); else ctx.rect(x-bw/2,(H-h)/2,bw,h);
+        ctx.fill();
+      }
+      t+=0.045;
+    }
+    function loop(){ if(!running)return; draw(); raf=requestAnimationFrame(loop); }
+    function start(){ if(running||RM){ if(RM){resize();draw();} return;} running=true; loop(); }
+    function stop(){ running=false; if(raf)cancelAnimationFrame(raf); }
+    resize(); window.addEventListener('resize',function(){resize(); if(RM)draw();});
+    var vio=new IntersectionObserver(function(e){ visible=e[0].isIntersecting; if(visible){start();} else {stop();} },{threshold:.05});
+    vio.observe(canvas);
+    document.addEventListener('visibilitychange',function(){ if(document.hidden)stop(); else if(visible)start(); });
+    return { listen:function(on){ ampTarget = on?0.6:0.32; }, start:start, stop:stop };
+  }
+  var heroWave = Waveform(document.getElementById('heroWave'),{bars:54});
+  Waveform(document.getElementById('bgWave'),{bars:90,glow:false});
+  Waveform(document.getElementById('finalWave'),{bars:70,glow:false});
+
+  // hero "listens" when hovering a CTA
+  document.querySelectorAll('.hero .btn').forEach(function(b){
+    b.addEventListener('mouseenter',function(){heroWave.listen(true);});
+    b.addEventListener('mouseleave',function(){heroWave.listen(false);});
+  });
+
+  /* ---------- TELE-BOT ---------- */
+  var bot=document.getElementById('bot'), botOv=document.getElementById('botOverlay'),
+      botBody=document.getElementById('botBody'), botInput=document.getElementById('botInput');
+  var seeded=true; // welcome message is pre-rendered in the HTML
+  function addMsg(text,who){ var d=document.createElement('div'); d.className='msg '+who; d.innerHTML=text; botBody.appendChild(d); botBody.scrollTop=botBody.scrollHeight; }
+  function typing(){ var d=document.createElement('div'); d.className='typing'; d.innerHTML='<span></span><span></span><span></span>'; botBody.appendChild(d); botBody.scrollTop=botBody.scrollHeight; return d; }
+  function botReply(text){ var dots=typing(); setTimeout(function(){ dots.remove(); addMsg(text,'bot'); }, RM?0:1100); }
+  var REPLIES = {
+    'sip':'Las Troncales SIP te permiten reemplazar tus líneas tradicionales y llamar a nacional e internacional a tarifas por minuto muy competitivas. ¿Cuántos canales simultáneos manejas hoy? Con eso te armo una cotización a tu medida. 📞',
+    'pbx':'Nuestro PBX Virtual te da extensiones ilimitadas, IVR, colas y grabación, todo en la nube y sin comprar equipos. ¿Cuántas extensiones necesitas? Te preparo una propuesta. ☁️',
+    'sms':'Con SMS Masivo llegas a tus clientes en +190 países, ideal para alertas, OTP y campañas, con tasas de apertura sobre el 90%. ¿Para qué tipo de envíos lo usarías? 📲',
+    'asesor':'¡Con gusto! Te conecto con un asesor humano. Puedes escribirnos por WhatsApp al +57 601 381 9762 o dejarnos tu número y te llamamos. 🤝',
+    'default':'¡Gracias por escribir! Te puedo ayudar con Troncales SIP, PBX Virtual, SMS y voz masiva, Multiagente WhatsApp y más. ¿Sobre cuál te gustaría saber, o prefieres que te contacte un asesor?'
+  };
+  function route(text){ var t=text.toLowerCase();
+    if(/sip|troncal/.test(t))return REPLIES.sip;
+    if(/pbx|central/.test(t))return REPLIES.pbx;
+    if(/sms|texto|mensaj/.test(t))return REPLIES.sms;
+    if(/asesor|humano|persona|llam/.test(t))return REPLIES.asesor;
+    return REPLIES.default;
+  }
+  var lastFocus=null, mainEl=document.querySelector('main');
+  function focusables(){ return bot.querySelectorAll('button,[href],input,[tabindex]:not([tabindex="-1"])'); }
+  function openBot(){
+    if(bot.classList.contains('open')) return;
+    lastFocus=document.activeElement;
+    botOv.classList.add('open'); bot.classList.add('open');
+    bot.setAttribute('aria-hidden','false');
+    if(mainEl) mainEl.setAttribute('aria-hidden','true');
+    document.querySelectorAll('[data-bot-open]').forEach(function(b){b.setAttribute('aria-expanded','true');});
+    document.body.style.overflow='hidden';
+    setTimeout(function(){botInput.focus();},420);
+  }
+  function closeBot(){
+    if(!bot.classList.contains('open')) return;
+    botOv.classList.remove('open'); bot.classList.remove('open');
+    bot.setAttribute('aria-hidden','true');
+    if(mainEl) mainEl.removeAttribute('aria-hidden');
+    document.querySelectorAll('[data-bot-open]').forEach(function(b){b.setAttribute('aria-expanded','false');});
+    document.body.style.overflow='';
+    if(lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  document.addEventListener('click',function(e){ if(e.target.closest('[data-bot-open]')){ e.preventDefault(); openBot(); } });
+  // keyboard activation for non-button triggers (e.g. the featured service card)
+  document.addEventListener('keydown',function(e){
+    var t=e.target.closest('[data-bot-open]');
+    if(t && t.tagName!=='BUTTON' && (e.key==='Enter'||e.key===' ')){ e.preventDefault(); openBot(); }
+  });
+  document.getElementById('botClose').addEventListener('click',closeBot);
+  botOv.addEventListener('click',closeBot);
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape'){ closeBot(); if(navlinks.classList.contains('mobile-open')){ navlinks.classList.remove('mobile-open'); burger.setAttribute('aria-expanded','false'); } } });
+  // focus trap while the dialog is open
+  bot.addEventListener('keydown',function(e){
+    if(e.key!=='Tab'||!bot.classList.contains('open'))return;
+    var f=focusables(); if(!f.length)return;
+    var first=f[0], last=f[f.length-1];
+    if(e.shiftKey && document.activeElement===first){ e.preventDefault(); last.focus(); }
+    else if(!e.shiftKey && document.activeElement===last){ e.preventDefault(); first.focus(); }
+  });
+  document.getElementById('botQuick').addEventListener('click',function(e){
+    var b=e.target.closest('.qr'); if(!b)return; addMsg(b.textContent,'user'); botReply(route(b.textContent));
+  });
+  document.getElementById('botForm').addEventListener('submit',function(e){
+    e.preventDefault(); var v=botInput.value.trim(); if(!v)return; addMsg(v,'user'); botInput.value=''; botReply(route(v));
+  });
+  if(location.hash==='#asistente') setTimeout(openBot,300);
+})();
+</script>
+</body>
+</html>
